@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vibe by Adam Grant: Infographic Summary</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---------- page 1 ---------- */
+.hero { background: var(--ink); color: #fff; border-radius: 7mm; padding: 10mm 9mm 9mm; position: relative; overflow: hidden; }
+.hero .kicker { color: var(--gold); }
+.hero h1 { font-size: 78pt; font-weight: 900; line-height: .9; letter-spacing: -0.05em; margin: 3mm 0 2mm; }
+.hero h1 span { background: linear-gradient(90deg, var(--coral), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .subtitle { font-size: 13pt; font-weight: 600; opacity: .9; }
+.hero .by { font-size: 9pt; opacity: .6; margin-top: 1.5mm; letter-spacing: .04em; }
+.hero .def { margin-top: 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.hero .def div { border-top: 1.5px solid rgba(255,255,255,.25); padding-top: 3mm; }
+.hero .def b { display: block; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5mm; }
+.hero .def p { font-size: 10pt; line-height: 1.45; opacity: .92; }
+.hero svg { position: absolute; right: -6mm; top: 6mm; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.stats .card { padding: 4mm; }
+.stats .stat { font-size: 24pt; margin-bottom: 1.5mm; }
+.stats p { font-size: 7.9pt; line-height: 1.35; color: var(--muted); }
+
+.waves { display: grid; grid-template-columns: 22mm 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 2.5mm; }
+.waves .axis { font-size: 7.5pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+.waves .axis.top { padding-bottom: .5mm; }
+.wl { border-radius: 4.5mm; padding: 4mm 4.5mm; color: #fff; position: relative; }
+.wl h3 { font-size: 15pt; font-weight: 800; }
+.wl .glue { font-size: 7.8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin: .5mm 0 1.6mm; }
+.wl p { font-size: 8.6pt; line-height: 1.38; }
+.wl .ic { position: absolute; right: 4mm; top: 3.5mm; font-size: 17pt; opacity: .9; }
+.wl .miss { margin-top: 1.8mm; font-size: 7.8pt; background: rgba(255,255,255,.18); border-radius: 2mm; padding: 1mm 2mm; display: inline-block; }
+
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.roadmap div { border-radius: 4mm; padding: 3.5mm 4mm; background: #fff; border: 1px solid var(--line); border-left: 2.2mm solid; }
+.roadmap b { font-size: 11pt; font-weight: 800; display: block; }
+.roadmap span { font-size: 8pt; color: var(--muted); line-height: 1.35; display: block; margin-top: .8mm; }
+
+/* ---------- page 5 ---------- */
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.act { display: grid; grid-template-columns: 9mm 1fr; gap: 2.5mm; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 4mm; padding: 3.2mm 3.5mm; }
+.act .n { width: 9mm; height: 9mm; border-radius: 50%; color: #fff; font-weight: 800; font-size: 10pt; display: flex; align-items: center; justify-content: center; font-family: 'Inter Display'; }
+.act b { font-size: 9.4pt; display: block; margin-bottom: .6mm; }
+.act span { font-size: 8pt; line-height: 1.36; color: var(--muted); display: block; }
+.gloss { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+.gloss div { background: #fff; border: 1px solid var(--line); border-radius: 3.5mm; padding: 2.8mm 3mm; }
+.gloss b { font-size: 8.8pt; display: block; margin-bottom: .5mm; }
+.gloss span { font-size: 7.6pt; line-height: 1.32; color: var(--muted); display: block; }
+.closing { background: var(--ink); color: #fff; border-radius: 6mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; align-items: center; }
+.closing h3 { font-size: 17pt; font-weight: 800; line-height: 1.15; margin-bottom: 2mm; }
+.closing p { font-size: 8.8pt; opacity: .85; }
+.closing .big { font-family: 'Inter Display'; font-size: 21pt; font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
+.closing .big span { color: var(--gold); }
+.sectionlabel { display: flex; align-items: baseline; gap: 3mm; }
+.sectionlabel h2 { font-size: 17pt; font-weight: 800; }
+.sectionlabel span { font-size: 8.5pt; color: var(--muted); }
+
+/* overrides (density) */
+.page .hero { padding: 8.5mm 8.5mm 7.5mm; }
+.page .hero h1 { font-size: 68pt; margin: 2mm 0 1.5mm; }
+.page .hero .def { margin-top: 4mm; }
+.page .hero .def p { font-size: 9.2pt; }
+.page .wl { padding: 3mm 4mm; }
+.page .wl h3 { font-size: 13.5pt; }
+.page .wl p { font-size: 8.2pt; }
+.page .waves { gap: 2mm; }
+.page .stats .card { padding: 3mm 3.5mm; }
+.page .stats .stat { font-size: 20pt; }
+.page .act { padding: 2.4mm 3.2mm; }
+.page .closing { padding: 4.5mm 6mm; }
+.page .gloss div { padding: 2.4mm 2.8mm; }
+.page .roadmap div { padding: 3mm 3.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <div class="topbar"><span>Book summary · Infographic edition</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+
+  <div class="hero">
+    <svg width="120mm" height="60mm" viewBox="0 0 400 200" fill="none">
+      <path d="M0 100 Q 25 40 50 100 T 100 100 T 150 100 T 200 100 T 250 100 T 300 100 T 350 100 T 400 100" stroke="#ff6b57" stroke-width="4" opacity=".55"/>
+      <path d="M0 110 Q 25 60 50 110 T 100 110 T 150 110 T 200 110 T 250 110 T 300 110 T 350 110 T 400 110" stroke="#ffb627" stroke-width="4" opacity=".45"/>
+      <path d="M0 120 Q 25 80 50 120 T 100 120 T 150 120 T 200 120 T 250 120 T 300 120 T 350 120 T 400 120" stroke="#13a89e" stroke-width="4" opacity=".35"/>
+    </svg>
+    <div class="kicker">The big idea in 5 pages</div>
+    <h1><span>Vibe</span></h1>
+    <div class="subtitle">The art & science of connecting with more people, more of the time</div>
+    <div class="by">ADAM GRANT · VIKING · 2026</div>
+    <div class="def">
+      <div><b>What is a vibe?</b><p>Not the energy one person gives off. It is the <strong>quality of connection between people</strong>, created together when expectations line up. From the Latin <em>vibratio</em>: when we vibe, we are literally in rhythm, and our brainwaves and heartbeats sync up.</p></div>
+      <div><b>The core claim</b><p>Vibing isn't luck or personality. Like shooting a basketball, it's a <strong>learnable skill set</strong>. The book shows how to <strong>spark</strong> connection, <strong>sustain</strong> it, and <strong>scale</strong> it to groups.</p></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="stat" style="color:var(--coral)">4×</div><p>The share of U.S. adults with <b>no close friends</b> quadrupled between 1990 and 2020.</p></div>
+    <div class="card"><div class="stat" style="color:var(--teal)">½</div><p>When you list your friends, only about <b>half name you back</b>, because we mean different things by "friend."</p></div>
+    <div class="card"><div class="stat" style="color:var(--violet)">½</div><p>In about half of our conversations, what we want from the other person <b>doesn't match</b> what we get.</p></div>
+    <div class="card"><div class="stat" style="color:var(--gold)">50k</div><p>Studies of 50,000+ people: we're happiest with a <b>balanced portfolio</b> of different kinds of ties.</p></div>
+  </div>
+
+  <div>
+    <div class="sectionlabel" style="margin-bottom:2.5mm"><h2>The 4 wavelengths of connection</h2><span>"Friend" is too vague. We bond on four distinct frequencies.</span></div>
+    <div class="waves">
+      <div></div>
+      <div class="axis top">Focus on the outcome</div>
+      <div class="axis top">Focus on the process</div>
+      <div class="axis">Bonded by<br>convenience</div>
+      <div class="wl" style="background:var(--sky)"><span class="ic">⇄</span><h3>Associates</h3><div class="glue">Compatible needs</div><p>Transactional ties built on give-and-take: the neighbour you carpool with, the plumber you text.</p></div>
+      <div class="wl" style="background:var(--gold); color:var(--ink)"><span class="ic">✦</span><h3>Pals</h3><div class="glue">Compatible interests</div><p>Alliances of amusement: people you play, laugh, hike and binge shows with.</p><span class="miss" style="background:rgba(29,24,56,.1)">Missing pals → joylessness</span></div>
+      <div class="axis">Bonded by<br>commitment</div>
+      <div class="wl" style="background:var(--violet)"><span class="ic">➜</span><h3>Allies</h3><div class="glue">Compatible goals</div><p>Partners on a shared mission: teammates, co-founders, fellow volunteers.</p><span class="miss">Missing allies → aimlessness</span></div>
+      <div class="wl" style="background:var(--coral)"><span class="ic">♥</span><h3>Companions</h3><div class="glue">Compatible values</div><p>Connections built on care: the people you confide in when things fall apart.</p><span class="miss">Missing companions → loneliness</span></div>
+    </div>
+    <p class="small" style="margin-top:2.5mm">It's not a ladder. A bond can sit on several wavelengths at once, and the more you share, the stronger it gets. Static comes from <b>mismatched wavelengths</b>: the pal who pitches a business together, or the ally who unloads their marriage on you.</p>
+  </div>
+
+  <div class="roadmap">
+    <div style="border-left-color:var(--coral)"><b>① Spark</b><span>Bust 3 myths about chemistry and closeness. <em>Ch. 1–3</em></span></div>
+    <div style="border-left-color:var(--teal)"><b>② Sustain</b><span>Rituals for rhythm, messy ties and good conflict. <em>Ch. 4–6</em></span></div>
+    <div style="border-left-color:var(--violet)"><b>③ Scale</b><span>Gatherings, communities, squads and families. <em>Ch. 7–10</em></span></div>
+  </div>
+
+  <div class="footer"><span>Summary of <i>Vibe</i> by Adam Grant</span><span>1 / 5</span></div>
+</section>
+
+<!-- ======================= PAGE 2 · SPARK ======================= -->
+<section class="page">
+  <div class="topbar"><span>Part 1 · Sparking connection</span><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></span></div>
+
+  <div class="band" style="background:linear-gradient(120deg,#ff6b57,#ff8f5a)">
+    <div class="num">1</div>
+    <div class="kicker">Part one</div>
+    <h2>Spark</h2>
+    <p>What gets between us and better connections is three common beliefs about how bonding works. All three are myths.</p>
+  </div>
+
+  <div class="grid3" style="gap:3mm">
+    <div class="card" style="padding:3.5mm 4mm"><div class="myth"><b style="color:var(--coral)">✕</b><s>You need someone similar</s></div><div class="myth"><b style="color:var(--teal)">✓</b><span>Compatibility is <b>built</b>, not found</span></div></div>
+    <div class="card" style="padding:3.5mm 4mm"><div class="myth"><b style="color:var(--coral)">✕</b><s>Closeness takes years</s></div><div class="myth"><b style="color:var(--teal)">✓</b><span><b>Intensity</b> + vulnerability speed it up</span></div></div>
+    <div class="card" style="padding:3.5mm 4mm"><div class="myth"><b style="color:var(--coral)">✕</b><s>Chemistry is instant (or never)</s></div><div class="myth"><b style="color:var(--teal)">✓</b><span>People <b>shape-shift</b>; give it a second look</span></div></div>
+  </div>
+
+  <div class="chap" style="color:var(--coral)">
+    <div class="badge" style="background:var(--coral)"><small>CH</small>1</div>
+    <div style="color:var(--ink)">
+      <h3>Striking a Match</h3>
+      <div class="sub" style="color:var(--coral)">The building blocks of compatibility</div>
+      <p>You can't predict who you'll click with from traits on a profile. A vibe comes from the <b>interaction</b>, not either person: "it's not you or me, it's us." What matters is landing on the same wavelength.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Face-to-face</b> talk builds associates and companions. <b>Side-by-side</b> activity builds allies and pals.</li>
+          <li><b>Swap origin stories.</b> Talking about where you came from bonds more than talking about future goals.</li>
+          <li><b>Astronauts on the ISS</b> were told they'd never gel. Cooking together and sharing "why I became an astronaut" stories turned them into a crew that pulled off a split-second capture of a cargo ship.</li>
+        </ul>
+        <div class="evidence" style="background:#fff0ec">
+          <span class="stat" style="color:var(--coral)">~200</span>preferences and traits were measured in a speed-dating study. <b>None</b> predicted chemistry. A meta-analysis of 300+ studies found that similar traits barely matter once people know each other.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--coral)">
+    <div class="badge" style="background:#f25a45"><small>CH</small>2</div>
+    <div style="color:var(--ink)">
+      <h3>Fast Friends</h3>
+      <div class="sub" style="color:var(--coral)">The art of accelerating attachment</div>
+      <p><b>The more we feel together, the faster we bond together.</b> The active ingredient is shared emotional intensity (not hardship), plus deep talk and bounded vulnerability.</p>
+      <div class="cols">
+        <ul>
+          <li><b>1971, Durham NC:</b> a KKK leader and a civil-rights activist were forced to co-chair 10 intense days of school talks. They ended up lifelong friends, and he tore up his Klan card.</li>
+          <li><b>Skip small talk.</b> Swap "What do you do?" for "What do you love to do?"</li>
+          <li><b>Share from your scars, not your wounds.</b> Disclose what you've processed. Don't trauma-dump.</li>
+        </ul>
+        <div class="evidence" style="background:#fff0ec">
+          <span class="stat" style="color:var(--coral)">~50 hrs</span>is the typical time it takes to go from acquaintance to friend. But <b>45 minutes</b> of escalating deep questions can make strangers feel close, and 9 minutes of deep talk can be enough to click.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--coral)">
+    <div class="badge" style="background:#e04a37"><small>CH</small>3</div>
+    <div style="color:var(--ink)">
+      <h3>Love at Second Sight</h3>
+      <div class="sub" style="color:var(--coral)">The psychology of shape-shifting</div>
+      <p>First impressions mislead because people behave differently across situations. Each of us has <b>if-then signatures</b>, predictable shifts by context. Find the settings where you click, and let each other grow.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Tolkien & C.S. Lewis</b> disliked each other at first. A myth-reading club changed the setting, and Middle-earth and Narnia followed.</li>
+          <li><b>Trade "user manuals":</b> tell people what brings out your best and your worst.</li>
+          <li><b>Self-expansion beats self-expression.</b> Pick people who help you grow new interests, skills and values.</li>
+        </ul>
+        <div class="evidence" style="background:#fff0ec">
+          <span class="stat" style="color:var(--coral)">0.1 sec</span>is all it takes to judge a face as likeable or trustworthy. Yet "love at first sight" couples aren't happier than slow-burn couples, and interview hunches barely beat chance.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Summary of <i>Vibe</i> by Adam Grant</span><span>2 / 5</span></div>
+</section>
+
+<!-- ======================= PAGE 3 · SUSTAIN ======================= -->
+<section class="page" style="gap:3.2mm">
+  <div class="topbar"><span>Part 2 · Sustaining connection</span><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+
+  <div class="band" style="background:linear-gradient(120deg,#0f9488,#19b8a4)">
+    <div class="num">2</div>
+    <div class="kicker">Part two</div>
+    <h2>Sustain</h2>
+    <p>The rituals that spark a bond aren't the ones that keep it. In 7 years, only about half of your pals and companions are still in your life.</p>
+  </div>
+
+  <div class="card" style="display:grid; grid-template-columns: 1fr 52mm; gap:5mm; align-items:center; padding:3.5mm 4.5mm">
+    <div>
+      <div class="kicker" style="color:var(--teal)">The signature ritual</div>
+      <h3 style="font-size:13pt; font-weight:800; margin:.5mm 0 1mm">Pebbling 🐧</h3>
+      <p>Penguins court with smooth pebbles for a shared nest. Our version is sending a link, meme or reel that <b>made you think of them</b>, a small bid for connection. Add a <b>memory flex</b> (a detail they told you) to show you listened.</p>
+    </div>
+    <div class="evidence" style="background:#e5f6f3">
+      <span class="stat" style="color:var(--teal)">1944</span>Two friends have mailed the <b>same birthday card</b> back and forth every year since 1944. That's 80+ years of friendship, mostly lived apart.
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--teal)">
+    <div class="badge" style="background:var(--teal)"><small>CH</small>4</div>
+    <div style="color:var(--ink)">
+      <h3>Absence Makes the Heart Grow Fonder</h3>
+      <div class="sub" style="color:var(--teal)">Rethinking the rhythm of communication</div>
+      <p>Closeness depends on the <b>depth</b> of contact, not how often it happens. Low-maintenance relationships are fine. Use <b>burstiness</b>: stretches of quiet broken up by bursts of intense time together.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Monty Python</b> spent months apart between projects. They came back renewed, not rusty. Time apart lets you rethink, refuel, retool and reconnect.</li>
+          <li><b>Rekindle dormant ties.</b> Fewer than a third of people send the reconnection message they drafted, yet it's fun 90% of the time.</li>
+          <li><b>Call, don't just text.</b> A voice bonds more than words on a screen.</li>
+        </ul>
+        <div class="evidence" style="background:#e5f6f3">
+          <span class="stat" style="color:var(--teal)">75%</span>Most people can spend up to 75% of their time alone without feeling isolated. The cure for loneliness is <b>meaningful</b> contact, not constant contact.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--teal)">
+    <div class="badge" style="background:#0f8f84"><small>CH</small>5</div>
+    <div style="color:var(--ink)">
+      <h3>It's Complicated</h3>
+      <div class="sub" style="color:var(--teal)">Maintaining messy connections</div>
+      <p><b>Ambivalent ties</b> (frenemies) can be worse for your health than purely bad ones, because they're unpredictable. The fix: <b>accept</b> the minor vices, <b>contain</b> the unacceptable ones, and <b>look for the virtue</b> hidden in the vice.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Rasheed Wallace</b> led the NBA in technical fouls. His team president let him vent, but only outside crunch time. Ejections went to zero, and the Pistons won the 2004 title.</li>
+          <li><b>Ginsburg & Scalia</b> disagreed on the biggest cases but stayed close through opera and food, and each made the other's arguments sharper.</li>
+          <li>"All feelings are welcome; all behaviours are not."</li>
+        </ul>
+        <div class="evidence" style="background:#e5f6f3">
+          <span class="stat" style="color:var(--teal)">69%</span>of couples' conflicts are <b>perpetual</b>. They never go away, so success comes from managing them, not "fixing" the other person.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--teal)">
+    <div class="badge" style="background:#0b7a70"><small>CH</small>6</div>
+    <div style="color:var(--ink)">
+      <h3>Good Vibrations</h3>
+      <div class="sub" style="color:var(--teal)">Creating harmony from disharmony</div>
+      <p>Friction is a feature, not a bug. Avoiding conflict is the real threat. Healthy conflict is <b>you and them against the problem</b>, delivered directly and kindly.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Metallica</b> nearly broke up. A therapist got them to fight <i>more openly</i>, and the next album went #1 in 30 countries.</li>
+          <li><b>Lead with care:</b> "I'm sharing this because I have high expectations and know you can reach them."</li>
+          <li><b>Skip the compliment sandwich.</b> Keep praise and critique separate. <b>Walk down the ladder of inference:</b> ask before assuming bad intent.</li>
+        </ul>
+        <div class="evidence" style="background:#e5f6f3">
+          <span class="stat" style="color:var(--teal)">2 wks</span>after giving honest feedback, people felt <b>closer</b> to the person they gave it to, and so did the person who received it. We're too pessimistic about candour.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Summary of <i>Vibe</i> by Adam Grant</span><span>3 / 5</span></div>
+</section>
+
+<!-- ======================= PAGE 4 · SCALE ======================= -->
+<section class="page">
+  <div class="topbar"><span>Part 3 · Scaling connection</span><span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+
+  <div class="band" style="background:linear-gradient(120deg,#5a3be0,#8a6bff)">
+    <div class="num">3</div>
+    <div class="kicker">Part three</div>
+    <h2>Scale</h2>
+    <p>Groups give us what pairs can't: <b>collective effervescence</b>, the shared buzz of a crowd in sync. But group belonging is fading.</p>
+  </div>
+
+  <div class="chap" style="color:var(--violet)">
+    <div class="badge" style="background:var(--violet)"><small>CH</small>7</div>
+    <div style="color:var(--ink)">
+      <h3>Planned Serendipity</h3>
+      <div class="sub" style="color:var(--violet)">How to choreograph a gathering</div>
+      <p>Great gatherings are <b>designed, not lucky</b>: a clear purpose (bond, learn, create, decide), a set stage and clear norms.</p>
+      <div class="cols">
+        <ul>
+          <li><b>Zazz Bash:</b> one columnist's themed singles parties led to ~78 marriages.</li>
+          <li><b>Jefferson's dinners:</b> a round table, 8–14 guests and one shared topic.</li>
+          <li><b>Fun norms:</b> "don't talk to people you know," no devices, and a gross jelly-bean penalty for breaking the rules.</li>
+        </ul>
+        <div class="evidence" style="background:#efebff">
+          <span class="stat" style="color:var(--violet)">95%</span>of party guests planned to meet new people, then mostly talked to friends. A list of 16 people to meet gave women at one conference <b>57% more</b> new connections.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--violet)">
+    <div class="badge" style="background:#5a3be0"><small>CH</small>8</div>
+    <div style="color:var(--ink)">
+      <h3>Unity Through Division</h3>
+      <div class="sub" style="color:var(--violet)">Crafting communities within communities</div>
+      <p>Belonging means <b>fitting in and standing out</b>. Split a big group into distinct, mixed subgroups, give people roles that matter, and nest the subgroups under one shared cause. Each group should feel special, not superior.</p>
+      <div class="cols">
+        <ul>
+          <li><b>A troubled junior high</b> split into four Hogwarts-style houses. Suspensions fell almost 50% and test scores rose 35 points.</li>
+          <li><b>Preboard newcomers:</b> welcome them before day one and let them share a personal highlight reel.</li>
+        </ul>
+        <div class="evidence" style="background:#efebff">
+          <span class="stat" style="color:var(--violet)">~85%</span>of new college students worry about fitting in. Letters from older students saying "I worried too" boosted grades and well-being.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--violet)">
+    <div class="badge" style="background:#4b2fc4"><small>CH</small>9</div>
+    <div style="color:var(--ink)">
+      <h3>All for One</h3>
+      <div class="sub" style="color:var(--violet)">Getting squads in sync</div>
+      <p>Great teams need <b>alignment, not affection</b>: a shared purpose, a few values tied to specific behaviours, and real accountability. Respect isn't optional.</p>
+      <div class="cols">
+        <ul>
+          <li><b>U.S. women's soccer</b> chose 4 values. The top one: "Don't be an a**hole."</li>
+          <li><b>Max 4 values</b>, ranked, each tied to behaviours, and screen out the bad apples.</li>
+        </ul>
+        <div class="evidence" style="background:#efebff">
+          <span class="stat" style="color:var(--violet)">92%</span>of toxic gamers reformed when given feedback with chat evidence <b>within minutes</b>, compared with 50% for vague warnings.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chap" style="color:var(--violet)">
+    <div class="badge" style="background:#3c2499"><small>CH</small>10</div>
+    <div style="color:var(--ink)">
+      <h3>Everything Is Relative</h3>
+      <div class="sub" style="color:var(--violet)">Forming and reforming family traditions</div>
+      <p>Families bond through traditions ("this is who we are"), not routines ("this is what needs doing"). Keep the old ones alive, invent new ones, and <b>widen the circle</b> to chosen family.</p>
+      <div class="cols">
+        <ul>
+          <li><b>A wrong-number text</b> about Thanksgiving dinner became a yearly tradition and a chosen family.</li>
+          <li><b>Dinner question:</b> "Who did you help this week, and who helped you?" Other ideas: Cousin Camp and one-on-one time.</li>
+        </ul>
+        <div class="evidence" style="background:#efebff">
+          <span class="stat" style="color:var(--violet)">18 min</span>is the length of a typical family dinner. Even <b>one</b> enjoyable family meal a week helps.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Summary of <i>Vibe</i> by Adam Grant</span><span>4 / 5</span></div>
+</section>
+
+<!-- ======================= PAGE 5 · TOOLKIT ======================= -->
+<section class="page">
+  <div class="topbar"><span>Toolkit · From insight to action</span><span class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+
+  <div>
+    <div class="kicker" style="color:var(--coral)">The cheat sheet</div>
+    <h2 style="font-size:28pt; font-weight:900; line-height:1.05; margin-top:1mm">12 ways to vibe with more people</h2>
+    <p class="small" style="margin-top:1.5mm">Picked from the book's 40 practical takeaways.</p>
+  </div>
+
+  <div class="actions">
+    <div class="act"><div class="n" style="background:var(--coral)">1</div><div><b>Find the wavelength</b><span>Look for matching needs, goals, interests or values, not matching personalities.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--coral)">2</div><div><b>Ask better questions</b><span>"What do you love to do?" "What's your biggest challenge?" "What's one regret?"</span></div></div>
+    <div class="act"><div class="n" style="background:var(--coral)">3</div><div><b>Feel it together</b><span>Shared intensity, like a tough workout, an improv class or a haunted house, speeds up bonding.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--coral)">4</div><div><b>Second-guess first impressions</b><span>See people in different settings before deciding you don't click.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--teal)">5</div><div><b>Send pebbles</b><span>Share something that made you think of them, and flex a detail you remembered.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--teal)">6</div><div><b>Revive a dormant tie</b><span>Send that drafted message. Reconnecting is fun 90% of the time.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--teal)">7</div><div><b>Accept, then contain</b><span>Tolerate small quirks. Set clear, situation-specific limits on the rest.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--teal)">8</div><div><b>Fight on the same side</b><span>Lead with care, keep praise and critique separate, and ask before assuming.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--violet)">9</div><div><b>Choreograph gatherings</b><span>Give them a purpose, a "who to meet" list, assigned seats and playful rules.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--violet)">10</div><div><b>Divide to unite</b><span>Create mixed subgroups with distinct roles, nested under one shared cause.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--violet)">11</div><div><b>Turn values into behaviours</b><span>Rank your top 4 values, define what living each one looks like, and hold people to it.</span></div></div>
+    <div class="act"><div class="n" style="background:var(--violet)">12</div><div><b>Invent a tradition</b><span>Try a dinner question, a cousin camp or birthday-cake breakfast, and protect one-on-one time.</span></div></div>
+  </div>
+
+  <div>
+    <div class="sectionlabel" style="margin-bottom:2mm"><h2 style="font-size:13pt">Words to know</h2></div>
+    <div class="gloss">
+      <div><b>Interaction ritual</b><span>The scripts we follow when we interact. They can make or break a vibe.</span></div>
+      <div><b>Palvader</b><span>Someone who barges into a friendship you didn't sign up for.</span></div>
+      <div><b>Burstiness</b><span>Quiet stretches broken up by intense bursts of connection.</span></div>
+      <div><b>If-then signature</b><span>The predictable way a person shifts from one situation to another.</span></div>
+      <div><b>Frenemy</b><span>An ambivalent tie, with high virtues <i>and</i> high vices.</span></div>
+      <div><b>Ladder of inference</b><span>Observation → assumption → conclusion. Climb back down by asking.</span></div>
+      <div><b>Collective effervescence</b><span>The electric buzz of a group moving in sync.</span></div>
+      <div><b>Optimal distinctiveness</b><span>The sweet spot of fitting in and standing out.</span></div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div>
+      <div class="kicker" style="color:var(--gold); margin-bottom:1.5mm">Epilogue · Connection in the age of AI</div>
+      <h3>Don't outsource the hard part.</h3>
+      <p>Chatbots can sound more empathetic than busy humans, but they can't be your associate, ally, pal or companion, because they have no needs, goals, joy or care of their own. The friction of real interaction is how we learn to connect. Every awkward stumble is practice.</p>
+    </div>
+    <div class="big">A vibe doesn't appear out of thin air. <span>It's the magic we make together.</span></div>
+  </div>
+
+  <div class="footer"><span>Summary of <i>Vibe</i> by Adam Grant</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>
